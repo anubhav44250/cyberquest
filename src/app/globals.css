@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+:root {
+  --background: #000000;
+  --foreground: #ffffff;
+  --surface: #0a0a0a;
+  --surface-elevated: #141414;
+  --border-subtle: rgba(255, 255, 255, 0.14);
+  --accent-primary: #ffffff;
+  --accent-muted: #a3a3a3;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
+  --font-mono: "Monaco", var(--font-jetbrains), Menlo, Consolas, ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  color-scheme: dark;
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.font-mono,
+code,
+pre {
+  font-family: "Monaco", var(--font-jetbrains), Menlo, Consolas, ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.bg-cyber-grid {
+  background-color: #000000;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.07), transparent 45%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px;
+}
+
+.glass-panel {
+  background: rgba(10, 10, 10, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.accent-glow {
+  box-shadow: 0 0 28px -8px rgba(255, 255, 255, 0.18);
+}
+
+@keyframes popOutIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.94) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-pop-out {
+  animation: popOutIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes tabPanelEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-tab-enter {
+  animation: tabPanelEnter 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes taskCompletePulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.75);
+  }
+  45% {
+    transform: scale(1.015);
+    box-shadow: 0 0 0 10px rgba(255, 255, 255, 0.18);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 28px -8px rgba(255, 255, 255, 0.25);
+  }
+}
+
+.animate-task-complete {
+  animation: taskCompletePulse 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes checkPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.16);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-check-pop {
+  animation: checkPop 360ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes xpBannerSlide {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-xp-banner {
+  animation: xpBannerSlide 300ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.click-press {
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms ease, border-color 180ms ease;
+}
+
+.click-press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.task-pop-card {
+  transition:
+    transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 260ms ease;
+}
+
+@media (hover: hover) {
+  .task-pop-card:hover,
+  .task-pop-card:focus-within {
+    transform: translateY(-6px) scale(1.012);
+    border-color: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 18px 42px -12px rgba(255, 255, 255, 0.24);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #262626;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #404040;
+}
